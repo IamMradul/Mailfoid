@@ -1,0 +1,17 @@
+"""Redis client singleton."""
+
+from __future__ import annotations
+
+import redis.asyncio as aioredis
+
+from app.core.config import settings
+
+redis_client = aioredis.from_url(
+    settings.REDIS_URL,
+    decode_responses=True,
+)
+
+
+async def get_redis() -> aioredis.Redis:
+    """FastAPI dependency returning the global async Redis client."""
+    return redis_client
